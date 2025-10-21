@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Response Viewer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #ffffff;
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-wrapper label {
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .json-display {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .json-display.pretty {
+            white-space: pre;
+        }
+
+        .json-key {
+            color: #0066cc;
+        }
+
+        .json-string {
+            color: #d73a49;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="controls">
+            <div class="checkbox-wrapper">
+                <input type="checkbox" id="prettyPrint" checked>
+                <label for="prettyPrint">Pretty-print</label>
+            </div>
+        </div>
+
+        <div class="json-display" id="jsonOutput">{"detail":"Authentication required"}</div>
+    </div>
+
+    <script>
+        const jsonData = {
+            "detail": "Authentication required"
+        };
+
+        const checkbox = document.getElementById('prettyPrint');
+        const jsonOutput = document.getElementById('jsonOutput');
+
+        function updateDisplay() {
+            if (checkbox.checked) {
+                // Pretty-printed format
+                jsonOutput.classList.add('pretty');
+                jsonOutput.textContent = JSON.stringify(jsonData, null, 2);
+            } else {
+                // Compact format
+                jsonOutput.classList.remove('pretty');
+                jsonOutput.textContent = JSON.stringify(jsonData);
+            }
+        }
+
+        checkbox.addEventListener('change', updateDisplay);
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
